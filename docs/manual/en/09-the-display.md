@@ -46,7 +46,7 @@ Some things take the screen, or part of it, for a moment and then give the bank 
 | Power on | the configuration's name (`ConfigName`) and the firmware version for a moment, or the [banner](#the-banners-own-text) crossing the screen when `Boot_Banner` is on |
 | Waiting for a firmware update | **FIRMWARE UPDATE** |
 
-On this fork, `1.45 r4` means OWMO revision 4 of upstream firmware 1.45. The scrolling banner shows `v1.45 R4` in its large font. The configurators report the same build as `1.45.4`.
+GitHub release **1.45 R4** (tag `v1.45-R4`) is OWMO revision 4 of upstream firmware 1.45. The same build shows `1.45 r4` at startup and `v1.45 R4` on the scrolling banner. The configurators report `1.45.4`.
 
 While a bank preview shows, readouts such as the tempo are skipped, and text from the computer waits under it until the preview is over.
 

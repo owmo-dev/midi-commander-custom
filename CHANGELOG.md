@@ -1,26 +1,26 @@
 # Changelog
 
-Firmware versions are shown on the display at boot and reported by the tools.
+OWMO releases use the upstream version followed by the revision. For example, `1.45 R4` is tagged `v1.45-R4` and reported over MIDI as `1.45.4`. See [Release naming](CONTRIBUTING.md#release-naming).
 
-## 1.45.4
+## 1.45 R4
 
 - **Startup version.** The screen shows `1.45 r4` for OWMO revision 4 of upstream 1.45. The scrolling banner uses an uppercase R. The configurators still read `1.45.4` over MIDI.
 - **Alternate button labels.** In either configurator, choose **Label source** for each button on each page. **Bank Down held** and **Bank Up held** show the alternate label immediately while the switch is down. **Toggle state** keeps the previous behaviour and is the default for existing configurations. This changes the label only, not the commands or LEDs.
-- **Firmware size.** 77,668 bytes, up 80 bytes from 1.45.3, with 156 bytes of application flash remaining.
+- **Firmware size.** 77,668 bytes, up 80 bytes from 1.45 R3, with 156 bytes of application flash remaining.
 
-## 1.45.3
+## 1.45 R3
 
 - **Expression display.** The new `Bar+Label` option shows the assigning button’s label beside the pedal bar when the pedal moves. Global assignments and unnamed buttons show `EXP1` or `EXP2`.
-- **Firmware size.** 77,588 bytes, up 100 bytes from 1.45.2, with 236 bytes of application flash remaining.
+- **Firmware size.** 77,588 bytes, up 100 bytes from 1.45 R2, with 236 bytes of application flash remaining.
 
-## 1.45.2
+## 1.45 R2
 
 - **Bank switches.** The new `Page` and `Page+MIDI` modes let Bank Up and Down cycle through pages in bank or setlist order. Expression pedal assignments stay active across pages. `Page+MIDI` also runs the switch’s short- or long-press command list.
 - **Battery indicator.** A solid battery icon indicates battery power. It changes to an outline after two consecutive readings below 2.28 V, sampled one second apart. The icon disappears on USB power.
 - **Bank name alignment.** Bank names now appear two pixels farther right on the bank screen and in preview. Both configurators can open older CSV files and drop the retired alignment setting when saving.
-- **Firmware size.** 77,488 bytes, up 160 bytes from 1.45.1, with 336 bytes of application flash remaining.
+- **Firmware size.** 77,488 bytes, up 160 bytes from 1.45 R1, with 336 bytes of application flash remaining.
 
-## 1.45.1
+## 1.45 R1
 
 - **Momentary CC release.** Enable **Send Off only after a hold** to send the CC On value once on press. A quick tap sends no Off value. Releasing after the long-press threshold sends the configured Off value.
 - **Bank-switch long presses.** Set **Long press jumps** to `0` to stay on the current bank. In `Bank+MIDI` mode, the switch still runs its long-press commands.

@@ -121,7 +121,7 @@ La casilla invertida de un toggle dice que está encendido, no lo que eso signif
 
 *Firmware 1.37 o posterior. Las etiquetas van en la segunda zona de extensión, después de los setlists; un firmware anterior muestra la etiqueta propia del botón.*
 
-**Etiquetas con Shift (firmware 1.45.4).** Elige **Label source** junto a **When on** (en la web, **Label when on**) para cada botón de cada página. **Toggle state** conserva el comportamiento anterior. Con **Bank Down held** o **Bank Up held**, la etiqueta alternativa aparece en cuanto pisas ese pulsador, sin esperar al umbral de pulsación larga, y desaparece al soltarlo. Los botones globales heredan el origen junto con las etiquetas.
+**Etiquetas con Shift (firmware 1.45 R4).** Elige **Label source** junto a **When on** (en la web, **Label when on**) para cada botón de cada página. **Toggle state** conserva el comportamiento anterior. Con **Bank Down held** o **Bank Up held**, la etiqueta alternativa aparece en cuanto pisas ese pulsador, sin esperar al umbral de pulsación larga, y desaparece al soltarlo. Los botones globales heredan el origen junto con las etiquetas.
 
 Por ejemplo, en la primera página pon `QC-A` en **Display label**, `LOOP` en **When on** y **Bank Down held** en **Label source**. Deja la página de expresión en **Toggle state**. El origen solo cambia el texto: conserva los [comandos If](06-commands.md#valores-y-condiciones) que eligen los mensajes MIDI. Pon **Long press jumps** a 0 si quieres seguir en la misma página al mantener el pulsador. Los configuradores anteriores pierden el origen al leer y volver a escribir una ranura.
 

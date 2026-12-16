@@ -140,16 +140,34 @@ It goes in rounds of about two minutes under the traffic a computer sends on a g
 
 **Moving an expression pedal from the computer.** From 0.70, SysEx `SET_PEDAL` (80) holds pedal 0 or 1 at a position of its calibrated travel, 0 at the heel to 16383 at the toe in two 7-bit bytes, or gives it back to its jack: `F0 7D 50 <pedal> 1 <high> <low> F7` to hold, `F0 7D 50 <pedal> 0 0 0 F7` to let go. The pedal reads it as a real pedal at that position would, through the filter, the curve and the switches, and answers `SET_PEDAL` reply (81) with the pedal and hold. `MidiCommander.set_pedal(pedal, position)` takes a position from 0.0 to 1.0, or None. It lets a test sweep the pedals without a foot.
 
+## Release naming
+
+In `firmware/Core/Inc/main.h`, keep `UPSTREAM_VERSION` at the upstream base
+and increment `OWMO_REVISION` for each fork release. The revision counts
+OWMO releases, not upstream patches.
+
+Use an uppercase **R** with a space before it in the GitHub release title
+and changelog heading. For the annotated Git tag, prefix the version with
+`v` and replace the space with a hyphen.
+
+| Where | Revision 4 | Next revision on the same base |
+|---|---|---|
+| GitHub release title and changelog heading | `1.45 R4` | `1.45 R5` |
+| Git tag | `v1.45-R4` | `v1.45-R5` |
+| MIDI SysEx and configurators | `1.45.4` | `1.45.5` |
+
+Tag the tested commit, publish the GitHub release from that tag, and
+attach the tested `.dfu`. Keep the numeric SysEx version for compatibility
+with the tools. The pedal's startup text (`1.45 r4`) and scrolling banner
+(`v1.45 R4`) are display formats, not tag names.
+
 ## Making changes
 
 - Keep the flash layout in `firmware/Core/Inc/flash_midi_settings.h` and
   `python/lib/flashLayout.py` in sync, and add a round-trip test for any new
   field.
-- In `firmware/Core/Inc/main.h`, keep `UPSTREAM_VERSION` at the upstream base
-  and bump `OWMO_REVISION` for fork releases, including changes to the SysEx
-  protocol or configuration format. For example, the pedal displays
-  `1.45 r4`, reports `1.45.4` over SysEx and uses release tag `v1.45.4`.
-  Publish the image as a GitHub release.
+- Bump the [OWMO revision](#release-naming) when the SysEx protocol or
+  configuration format changes.
 - The display's fonts are pictures,
   `firmware/Middlewares/stm32-ssd1306-master/ssd1306/fonts/*.txt`. After a
   change run `tools/pack_fonts.py`, which packs them into `ssd1306_fonts.c`;

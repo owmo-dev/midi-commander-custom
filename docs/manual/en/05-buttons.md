@@ -121,7 +121,7 @@ A toggle's inverted cell says it is on, not what that means. Give the button a s
 
 *Firmware 1.37 or later. The labels live in the second extension area, after the setlists; older firmware shows the button's own label.*
 
-**Shift labels (firmware 1.45.4).** Set **Label source** beside **When on** (web: **Label when on**) for each button on each page. **Toggle state** keeps the behaviour above. With **Bank Down held** or **Bank Up held**, the alternate label appears as soon as you press that switch, before the long press threshold, and disappears on release. Global buttons inherit the source along with their labels.
+**Shift labels (firmware 1.45 R4).** Set **Label source** beside **When on** (web: **Label when on**) for each button on each page. **Toggle state** keeps the behaviour above. With **Bank Down held** or **Bank Up held**, the alternate label appears as soon as you press that switch, before the long press threshold, and disappears on release. Global buttons inherit the source along with their labels.
 
 For example, set **Display label** to `QC-A`, **When on** to `LOOP` and **Label source** to **Bank Down held** on the first page. Leave the expression page on **Toggle state**. The source changes text only: keep the [If commands](06-commands.md#values-and-conditions) that choose the MIDI messages. Set **Long press jumps** to 0 if a hold should stay on the same page. Older configurators discard the source when reading and rewriting a slot.
 

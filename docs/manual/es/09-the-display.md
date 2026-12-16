@@ -46,7 +46,7 @@ Algunas cosas ocupan la pantalla, o parte de ella, un momento y luego devuelven 
 | Al encender | el nombre de la configuración (`ConfigName`) y la versión de firmware un momento, o el [banner](#el-texto-propio-del-banner) cruzando la pantalla cuando `Boot_Banner` está activado |
 | Esperando una actualización de firmware | **FIRMWARE UPDATE** |
 
-En esta versión del proyecto, `1.45 r4` significa revisión 4 de OWMO sobre el firmware original 1.45. El banner muestra `v1.45 R4` en letra grande. Los configuradores indican la misma versión como `1.45.4`.
+La versión **1.45 R4** de GitHub (etiqueta `v1.45-R4`) es la revisión 4 de OWMO sobre el firmware original 1.45. La misma versión aparece como `1.45 r4` al arrancar y como `v1.45 R4` en el banner. Los configuradores indican `1.45.4`.
 
 Mientras se ve una vista previa de banco, los avisos como el del tempo se saltan, y el texto del ordenador espera debajo hasta que termina la vista previa.
 
