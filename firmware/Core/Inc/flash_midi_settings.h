@@ -343,6 +343,8 @@ extern uint8_t *pCombos;		// Two switch combinations, COMBO_STRIDE bytes each
  *             three 16-bit numbers (LE), pedal 1 first, then 0xFF to 16
  *             bytes; erased flash, or readings not rising between the end
  *             points, is none, and the pedal is read in a straight line
+ *   [3632..]  On_Label source (1.45.4): two bits per button, low pair first.
+ *             1 Bank Down held, 2 Bank Up held, 3 (erased) or 0 toggle state.
  */
 #define FLASH_EXT2_PAGES		(2)
 #define FLASH_EXT2_ADDR(n)		(FLASH_BANNER_ADDR + FLASH_PAGE_SIZE + (n) * FLASH_EXT2_PAGES * FLASH_PAGE_SIZE)
@@ -381,7 +383,8 @@ extern uint8_t *pCombos;		// Two switch combinations, COMBO_STRIDE bytes each
 #define EXT2_EXP_POINTS_OFF		(EXT2_ON_LABELS_OFF + CFG_BUTTONS * BUTTON_LABEL_LEN)
 #define EXP_POINTS				(3)
 #define EXT2_EXP_POINTS_SIZE	(16)
-#define EXT2_SIZE				(EXT2_EXP_POINTS_OFF + EXT2_EXP_POINTS_SIZE)
+#define EXT2_LABEL_SOURCES_OFF	(EXT2_EXP_POINTS_OFF + EXT2_EXP_POINTS_SIZE)
+#define EXT2_SIZE				(EXT2_LABEL_SOURCES_OFF + CFG_BUTTONS / 4)
 
 /*
  * MIDI map: what a message arriving over USB turns into. Every entry that

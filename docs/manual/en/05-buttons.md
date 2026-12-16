@@ -121,6 +121,10 @@ A toggle's inverted cell says it is on, not what that means. Give the button a s
 
 *Firmware 1.37 or later. The labels live in the second extension area, after the setlists; older firmware shows the button's own label.*
 
+**Shift labels (firmware 1.45.4).** Set **Label source** beside **When on** (web: **Label when on**) for each button on each page. **Toggle state** keeps the behaviour above. With **Bank Down held** or **Bank Up held**, the alternate label appears as soon as you press that switch, before the long press threshold, and disappears on release. Global buttons inherit the source along with their labels.
+
+For example, set **Display label** to `QC-A`, **When on** to `LOOP` and **Label source** to **Bank Down held** on the first page. Leave the expression page on **Toggle state**. The source changes text only: keep the [If commands](06-commands.md#values-and-conditions) that choose the MIDI messages. Set **Long press jumps** to 0 if a hold should stay on the same page. Older configurators discard the source when reading and rewriting a slot.
+
 ## Labels for the long press
 
 With three lists on a button, what the hold does is the easiest thing to forget on stage. Give each long press a label of its own, up to 4 characters, and a button with a `Bank` command whose **Action** is `Reveal`: while that button is held, every button shows the label of its long press in place of its own, a dash if it has none, and let go, the bank looks as before. The other buttons keep working meanwhile.
@@ -324,7 +328,8 @@ One row per button, 256 rows in bank order and, within a bank, in the order `1, 
 
 - `Bank_Number`, `Button_Identifier`
 - `Label`: up to 4 characters shown on the display. Empty shows the button identifier. It can hold [live values](09-the-display.md#live-values), `$V` for the button's value or `$N` for a preset's name.
-- `On_Label`: optional, up to 4 characters shown in place of `Label` while the button's toggle is on (see [A label for when it is on](#a-label-for-when-it-is-on)); empty, or the column left out, keeps `Label`. Kept in the second extension area.
+- `On_Label`: optional, up to 4 characters shown in place of `Label` when the selected source is active (see [A label for when it is on](#a-label-for-when-it-is-on)). Leave empty to keep the normal label.
+- `On_Label_Source`: `Toggle state` (default if empty or missing), `Bank Down held` or `Bank Up held`. Two bits per button in the second extension area. Older firmware ignores the source.
 - `Light_Mode`: Normal / Reverse / AlwaysOn.
 - `Group`: empty, or an exclusive group 1–4 (see [Exclusive groups](#exclusive-groups)).
 - `Momentary_Hold`: `Y` for a toggle button that is momentary when held (see [Latch or momentary](#latch-or-momentary)); empty or `N` otherwise.

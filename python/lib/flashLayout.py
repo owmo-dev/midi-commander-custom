@@ -112,7 +112,12 @@ EXT2_ON_LABELS_OFFSET = EXT2_SETLIST_NAMES_OFFSET + SETLIST_COUNT * SETLIST_NAME
 EXT2_EXP_POINTS_OFFSET = EXT2_ON_LABELS_OFFSET + NUM_BANKS * NUM_BUTTONS * LABEL_LEN
 EXP_POINTS = 3
 EXT2_EXP_POINTS_SIZE = 16
-EXT2_SIZE = EXT2_EXP_POINTS_OFFSET + EXT2_EXP_POINTS_SIZE
+# Alternate label source (1.45.4), four buttons per byte, low pair first.
+# 1 and 2 index the held switches; write 3 (erased) for toggle, accept 0 too.
+LABEL_SOURCES = ["Toggle state", "Bank Down held", "Bank Up held"]
+EXT2_LABEL_SOURCES_OFFSET = EXT2_EXP_POINTS_OFFSET + EXT2_EXP_POINTS_SIZE
+EXT2_LABEL_SOURCES_SIZE = NUM_BANKS * NUM_BUTTONS // 4
+EXT2_SIZE = EXT2_LABEL_SOURCES_OFFSET + EXT2_LABEL_SOURCES_SIZE
 
 # What a Global_Settings row reads as when it is missing, and what an erased
 # or out of range byte unpacks to

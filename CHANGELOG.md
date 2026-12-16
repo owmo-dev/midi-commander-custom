@@ -2,6 +2,11 @@
 
 Firmware versions are shown on the display at boot and reported by the tools.
 
+## 1.45.4
+
+- **Alternate button labels.** In either configurator, choose **Label source** for each button on each page. **Bank Down held** and **Bank Up held** show the alternate label immediately while the switch is down. **Toggle state** keeps the previous behaviour and is the default for existing configurations. This changes the label only, not the commands or LEDs.
+- **Firmware size.** 77,660 bytes, up 72 bytes from 1.45.3, with 164 bytes of application flash remaining.
+
 ## 1.45.3
 
 - **Expression display.** The new `Bar+Label` option shows the assigning button’s label beside the pedal bar when the pedal moves. Global assignments and unnamed buttons show `EXP1` or `EXP2`.
