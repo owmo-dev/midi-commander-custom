@@ -186,7 +186,7 @@ static void draw_big_char(uint8_t x, uint8_t y, char ch, uint8_t scale, SSD1306_
 #define BANNER_FIRST_PAGE	(BANNER_Y / 8)
 #define BANNER_LAST_PAGE	((BANNER_Y + 18 - 1) / 8)
 #define BANNER_STEP_MS	(25)
-#define BANNER_MAX	(BANNER_TEXT_MAX + 4 + sizeof(FIRMWARE_VERSION))
+#define BANNER_MAX	(BANNER_TEXT_MAX + 4 + sizeof(DISPLAY_VERSION))
 static uint8_t banner_on = 0;
 static volatile uint8_t banner_skip = 0;	// set by the switch scan
 static char banner_text[BANNER_MAX];
@@ -224,7 +224,7 @@ void display_init(void){
     ssd1306_Init();
 
     ssd1306_SetCursor(5, 22);
-    ssd1306_WriteString(FIRMWARE_VERSION, Font_7x10, White);
+    ssd1306_WriteString(DISPLAY_VERSION, Font_7x10, White);
 
     // A little animation
     for(int i=0; i < 11; i++){
@@ -266,7 +266,7 @@ static uint8_t banner_start(void){
 		len += 3;
 	}
 	banner_text[len++] = BANNER_V;
-	strcpy(banner_text + len, FIRMWARE_VERSION);
+	strcpy(banner_text + len, DISPLAY_VERSION);
 
 	banner_speed = speed;
 	banner_pos = 0;

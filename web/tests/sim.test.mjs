@@ -13,7 +13,10 @@ import { Pedal, portKind } from "../pedal.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const module = new WebAssembly.Module(fs.readFileSync(path.join(root, "web/pedal-sim.wasm")));
-const firmwareVersion = /FIRMWARE_VERSION\s+"([^"]+)"/.exec(fs.readFileSync(path.join(root, "firmware/Core/Inc/main.h"), "utf8"))[1];
+const header = fs.readFileSync(path.join(root, "firmware/Core/Inc/main.h"), "utf8");
+const upstream = /#define UPSTREAM_VERSION\s+"(\d+\.\d+)"/.exec(header)[1];
+const revision = /#define OWMO_REVISION\s+"(\d+)"/.exec(header)[1];
+const firmwareVersion = upstream + "." + revision;
 
 // The demo packed by the Python tools: {config, image}. `tweak`, Python run
 // on its sections `d` before packing, changes it for one test
@@ -34,12 +37,12 @@ function packDemo(tweak = "") {
 
 // A simulator whose time only moves when the test says, or while it waits on
 // the pedal, as the page's timer would
-function newSim() {
+function newSim(bootMs = 1300) {
   const sim = new Simulator(module, { persist: false });
   sim.start();
   clearInterval(sim.timer);
   clearInterval(sim.saveTimer);
-  sim.run(1300);
+  sim.run(bootMs);
   return sim;
 }
 
@@ -86,6 +89,18 @@ function watch(sim) {
   sim.onOutput = (port, msg) => seen.push(`${port} ${msg.map((b) => b.toString(16).padStart(2, "0")).join(" ")}`);
   return seen;
 }
+
+test("boot screen and banner distinguish the fork revision from the numeric SysEx version", () => {
+  const boot = newSim(100);
+  assert.ok(textAt(boot, 5, 22, upstream + " r" + revision));
+
+  const flash = demoFlash.slice();
+  flash[0x20000 + 46] = 1; // slow banner, one pixel per step
+  const sim = simWithDemo(flash);
+  // Wait for the scrolling version to come fully into view.
+  for (let t = 0; t < 10000 && !largeTextAt(sim, 16, 23, upstream); t += 25) sim.run(25);
+  assert.ok(largeTextAt(sim, 16, 23, upstream + " R" + revision), "the large font uses capitals");
+});
 
 test("a blank simulator answers like the pedal, with no configuration", async () => {
   const sim = newSim();

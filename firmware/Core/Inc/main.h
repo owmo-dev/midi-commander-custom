@@ -125,7 +125,12 @@ void din_uart_done(void);
 #define EXP2_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
-#define FIRMWARE_VERSION "1.45.4"
+#define UPSTREAM_VERSION "1.45"
+#define OWMO_REVISION "4"
+
+// Keep the numeric SysEx reply independent of the human-readable boot text.
+#define FIRMWARE_VERSION UPSTREAM_VERSION "." OWMO_REVISION
+#define DISPLAY_VERSION  UPSTREAM_VERSION " r" OWMO_REVISION
 
 /* USER CODE END Private defines */
 

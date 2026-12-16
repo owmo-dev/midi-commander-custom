@@ -4,8 +4,9 @@ Firmware versions are shown on the display at boot and reported by the tools.
 
 ## 1.45.4
 
+- **Startup version.** The screen shows `1.45 r4` for OWMO revision 4 of upstream 1.45. The scrolling banner uses an uppercase R. The configurators still read `1.45.4` over MIDI.
 - **Alternate button labels.** In either configurator, choose **Label source** for each button on each page. **Bank Down held** and **Bank Up held** show the alternate label immediately while the switch is down. **Toggle state** keeps the previous behaviour and is the default for existing configurations. This changes the label only, not the commands or LEDs.
-- **Firmware size.** 77,660 bytes, up 72 bytes from 1.45.3, with 164 bytes of application flash remaining.
+- **Firmware size.** 77,668 bytes, up 80 bytes from 1.45.3, with 156 bytes of application flash remaining.
 
 ## 1.45.3
 

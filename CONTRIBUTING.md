@@ -145,9 +145,11 @@ It goes in rounds of about two minutes under the traffic a computer sends on a g
 - Keep the flash layout in `firmware/Core/Inc/flash_midi_settings.h` and
   `python/lib/flashLayout.py` in sync, and add a round-trip test for any new
   field.
-- Bump `FIRMWARE_VERSION` in `firmware/Core/Inc/main.h` when the SysEx
-  protocol or the configuration format changes, and publish the image as a
-  GitHub release.
+- In `firmware/Core/Inc/main.h`, keep `UPSTREAM_VERSION` at the upstream base
+  and bump `OWMO_REVISION` for fork releases, including changes to the SysEx
+  protocol or configuration format. For example, the pedal displays
+  `1.45 r4`, reports `1.45.4` over SysEx and uses release tag `v1.45.4`.
+  Publish the image as a GitHub release.
 - The display's fonts are pictures,
   `firmware/Middlewares/stm32-ssd1306-master/ssd1306/fonts/*.txt`. After a
   change run `tools/pack_fonts.py`, which packs them into `ssd1306_fonts.c`;
